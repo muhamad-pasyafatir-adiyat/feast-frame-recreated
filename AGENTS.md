@@ -28,3 +28,8 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+- All data is mock, defined in `src/data/mockData.ts`; no backend or server functions (user's choice).
+- Mutable demo state (orders, approvals, suspensions) lives in the in-memory store `src/lib/store.ts`; pages read it through its hooks so admin actions show up on public pages.
+- Public pages wrap content in `SiteLayout`; `/admin/*` uses the separate dark-sidebar layout in `src/routes/admin.tsx`.

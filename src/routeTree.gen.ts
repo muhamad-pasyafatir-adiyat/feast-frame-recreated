@@ -10,33 +10,160 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AdminRouteImport } from './routes/admin'
+import { Route as DashboardRouteImport } from './routes/dashboard'
+import { Route as JelajahiRouteImport } from './routes/jelajahi'
+import { Route as MasukRouteImport } from './routes/masuk'
+import { Route as AdminIndexRouteImport } from './routes/admin.index'
+import { Route as AdminMitraRouteImport } from './routes/admin.mitra'
+import { Route as AdminPaketRouteImport } from './routes/admin.paket'
+import { Route as AdminPenggunaRouteImport } from './routes/admin.pengguna'
+import { Route as AdminPesananRouteImport } from './routes/admin.pesanan'
+import { Route as PaketIdRouteImport } from './routes/paket.$id'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AdminRoute = AdminRouteImport.update({
+  id: '/admin',
+  path: '/admin',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DashboardRoute = DashboardRouteImport.update({
+  id: '/dashboard',
+  path: '/dashboard',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const JelajahiRoute = JelajahiRouteImport.update({
+  id: '/jelajahi',
+  path: '/jelajahi',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MasukRoute = MasukRouteImport.update({
+  id: '/masuk',
+  path: '/masuk',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AdminIndexRoute = AdminIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminMitraRoute = AdminMitraRouteImport.update({
+  id: '/mitra',
+  path: '/mitra',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminPaketRoute = AdminPaketRouteImport.update({
+  id: '/paket',
+  path: '/paket',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminPenggunaRoute = AdminPenggunaRouteImport.update({
+  id: '/pengguna',
+  path: '/pengguna',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminPesananRoute = AdminPesananRouteImport.update({
+  id: '/pesanan',
+  path: '/pesanan',
+  getParentRoute: () => AdminRoute,
+} as any)
+const PaketIdRoute = PaketIdRouteImport.update({
+  id: '/paket/$id',
+  path: '/paket/$id',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/admin': typeof AdminRouteWithChildren
+  '/dashboard': typeof DashboardRoute
+  '/jelajahi': typeof JelajahiRoute
+  '/masuk': typeof MasukRoute
+  '/admin/mitra': typeof AdminMitraRoute
+  '/admin/paket': typeof AdminPaketRoute
+  '/admin/pengguna': typeof AdminPenggunaRoute
+  '/admin/pesanan': typeof AdminPesananRoute
+  '/paket/$id': typeof PaketIdRoute
+  '/admin/': typeof AdminIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/dashboard': typeof DashboardRoute
+  '/jelajahi': typeof JelajahiRoute
+  '/masuk': typeof MasukRoute
+  '/admin/mitra': typeof AdminMitraRoute
+  '/admin/paket': typeof AdminPaketRoute
+  '/admin/pengguna': typeof AdminPenggunaRoute
+  '/admin/pesanan': typeof AdminPesananRoute
+  '/paket/$id': typeof PaketIdRoute
+  '/admin': typeof AdminIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/admin': typeof AdminRouteWithChildren
+  '/dashboard': typeof DashboardRoute
+  '/jelajahi': typeof JelajahiRoute
+  '/masuk': typeof MasukRoute
+  '/admin/mitra': typeof AdminMitraRoute
+  '/admin/paket': typeof AdminPaketRoute
+  '/admin/pengguna': typeof AdminPenggunaRoute
+  '/admin/pesanan': typeof AdminPesananRoute
+  '/paket/$id': typeof PaketIdRoute
+  '/admin/': typeof AdminIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/admin'
+    | '/dashboard'
+    | '/jelajahi'
+    | '/masuk'
+    | '/admin/mitra'
+    | '/admin/paket'
+    | '/admin/pengguna'
+    | '/admin/pesanan'
+    | '/paket/$id'
+    | '/admin/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/dashboard'
+    | '/jelajahi'
+    | '/masuk'
+    | '/admin/mitra'
+    | '/admin/paket'
+    | '/admin/pengguna'
+    | '/admin/pesanan'
+    | '/paket/$id'
+    | '/admin'
+  id:
+    | '__root__'
+    | '/'
+    | '/admin'
+    | '/dashboard'
+    | '/jelajahi'
+    | '/masuk'
+    | '/admin/mitra'
+    | '/admin/paket'
+    | '/admin/pengguna'
+    | '/admin/pesanan'
+    | '/paket/$id'
+    | '/admin/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AdminRoute: typeof AdminRouteWithChildren
+  DashboardRoute: typeof DashboardRoute
+  JelajahiRoute: typeof JelajahiRoute
+  MasukRoute: typeof MasukRoute
+  PaketIdRoute: typeof PaketIdRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +175,104 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/admin': {
+      id: '/admin'
+      path: '/admin'
+      fullPath: '/admin'
+      preLoaderRoute: typeof AdminRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/dashboard': {
+      id: '/dashboard'
+      path: '/dashboard'
+      fullPath: '/dashboard'
+      preLoaderRoute: typeof DashboardRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/jelajahi': {
+      id: '/jelajahi'
+      path: '/jelajahi'
+      fullPath: '/jelajahi'
+      preLoaderRoute: typeof JelajahiRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/masuk': {
+      id: '/masuk'
+      path: '/masuk'
+      fullPath: '/masuk'
+      preLoaderRoute: typeof MasukRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/admin/': {
+      id: '/admin/'
+      path: '/'
+      fullPath: '/admin/'
+      preLoaderRoute: typeof AdminIndexRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/mitra': {
+      id: '/admin/mitra'
+      path: '/mitra'
+      fullPath: '/admin/mitra'
+      preLoaderRoute: typeof AdminMitraRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/paket': {
+      id: '/admin/paket'
+      path: '/paket'
+      fullPath: '/admin/paket'
+      preLoaderRoute: typeof AdminPaketRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/pengguna': {
+      id: '/admin/pengguna'
+      path: '/pengguna'
+      fullPath: '/admin/pengguna'
+      preLoaderRoute: typeof AdminPenggunaRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/pesanan': {
+      id: '/admin/pesanan'
+      path: '/pesanan'
+      fullPath: '/admin/pesanan'
+      preLoaderRoute: typeof AdminPesananRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/paket/$id': {
+      id: '/paket/$id'
+      path: '/paket/$id'
+      fullPath: '/paket/$id'
+      preLoaderRoute: typeof PaketIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
+interface AdminRouteChildren {
+  AdminMitraRoute: typeof AdminMitraRoute
+  AdminPaketRoute: typeof AdminPaketRoute
+  AdminPenggunaRoute: typeof AdminPenggunaRoute
+  AdminPesananRoute: typeof AdminPesananRoute
+  AdminIndexRoute: typeof AdminIndexRoute
+}
+
+const AdminRouteChildren: AdminRouteChildren = {
+  AdminMitraRoute: AdminMitraRoute,
+  AdminPaketRoute: AdminPaketRoute,
+  AdminPenggunaRoute: AdminPenggunaRoute,
+  AdminPesananRoute: AdminPesananRoute,
+  AdminIndexRoute: AdminIndexRoute,
+}
+
+const AdminRouteWithChildren = AdminRoute._addFileChildren(AdminRouteChildren)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AdminRoute: AdminRouteWithChildren,
+  DashboardRoute: DashboardRoute,
+  JelajahiRoute: JelajahiRoute,
+  MasukRoute: MasukRoute,
+  PaketIdRoute: PaketIdRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
